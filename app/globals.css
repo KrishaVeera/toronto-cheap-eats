@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.mapboxgl-popup-content {
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: #18181b !important;
+  border-bottom-color: #18181b !important;
+}
+
+.mapboxgl-ctrl-group {
+  background: #27272a !important;
+  border: 1px solid #3f3f46 !important;
+}
+
+.mapboxgl-ctrl-group button {
+  background-color: #27272a !important;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background-color: #3f3f46 !important;
+}
+
+.mapboxgl-ctrl-icon {
+  filter: invert(1);
+}
+
+/* Smooth panel transitions */
+.panel-enter {
+  transform: translateY(100%);
+}
+.panel-enter-active {
+  transform: translateY(0);
+  transition: transform 300ms ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
