@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 const DETAILS_URL = 'https://maps.googleapis.com/maps/api/place/details/json'
-const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_PLACES_KEY!
+const API_KEY = process.env.GOOGLE_PLACES_KEY!
 
-export async function GET(
-  _request: NextRequest,
-  { params }: { params: { placeId: string } }
-) {
-  const { placeId } = params
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
+  const placeId = searchParams.get('placeId')
 
-  const searchParams = new URLSearchParams({
+  if (!placeId) {
+    return NextResponse.json({ error: 'Missing placeId' }, { status: 400 })
+  }
+
+  const params = new URLSearchParams({
     place_id: placeId,
     fields: [
       'place_id', 'name', 'formatted_address', 'geometry',
@@ -21,7 +23,7 @@ export async function GET(
   })
 
   try {
-    const res = await fetch(`${DETAILS_URL}?${searchParams}`, { next: { revalidate: 3600 } })
+    const res = await fetch(`${DETAILS_URL}?${params}`, { next: { revalidate: 3600 } })
     const data = await res.json()
     return NextResponse.json(data)
   } catch {

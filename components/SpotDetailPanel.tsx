@@ -38,7 +38,7 @@ export default function SpotDetailPanel({ place, visits, wishlist, onToggleWishl
       return
     }
     setLoadingDetails(true)
-    fetch(`/api/places/details/${place.place_id}`)
+    fetch(`/api/places/details?placeId=${place.place_id}`)
       .then(r => r.json())
       .then(d => {
         if (d.result) setDetails(d.result as PlaceDetails)

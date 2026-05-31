@@ -11,9 +11,7 @@ interface Props {
 }
 
 const PILLS: { key: keyof Filters; label: string; emoji: string }[] = [
-  { key: 'halal', label: 'Halal', emoji: '🌙' },
-  { key: 'vegetarian', label: 'Veg / Vegan', emoji: '🌿' },
-  { key: 'under15', label: 'Under $15', emoji: '💸' },
+  { key: 'under25', label: 'Under $25', emoji: '💸' },
   { key: 'openNow', label: 'Open Now', emoji: '🟢' },
   { key: 'visited', label: 'Visited', emoji: '✓' },
   { key: 'wishlist', label: 'Wishlist', emoji: '♥' },

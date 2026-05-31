@@ -51,31 +51,71 @@ export interface NewVisit {
 }
 
 export interface Filters {
-  halal: boolean
-  vegetarian: boolean
-  under15: boolean
+  under25: boolean
   openNow: boolean
   visited: boolean
   wishlist: boolean
 }
 
-export const NEIGHBORHOODS = [
-  { name: 'Downtown', lat: 43.6532, lng: -79.3832 },
-  { name: 'Kensington/Chinatown', lat: 43.6544, lng: -79.4002 },
-  { name: 'Danforth', lat: 43.6797, lng: -79.3394 },
-  { name: 'Scarborough', lat: 43.7764, lng: -79.2318 },
-  { name: 'North York', lat: 43.7615, lng: -79.4111 },
-  { name: 'Little Portugal/Dundas W', lat: 43.6519, lng: -79.4316 },
+export const SEARCH_POINTS = [
+  // Downtown Core
+  { lat: 43.6534, lng: -79.3832, label: 'Downtown' },
+  { lat: 43.6510, lng: -79.3780, label: 'Financial District' },
+  { lat: 43.6481, lng: -79.3791, label: 'Bay Street' },
+  { lat: 43.6544, lng: -79.3807, label: 'Eaton Centre' },
+  { lat: 43.6487, lng: -79.3716, label: 'St Lawrence Market' },
+  { lat: 43.6460, lng: -79.3900, label: 'Entertainment District' },
+  { lat: 43.6502, lng: -79.3902, label: 'Queen West' },
+  { lat: 43.6560, lng: -79.3900, label: 'Dundas West' },
+  { lat: 43.6610, lng: -79.3800, label: 'College Street' },
+  { lat: 43.6650, lng: -79.3950, label: 'Little Italy' },
+  // Kensington / Chinatown / Annex
+  { lat: 43.6544, lng: -79.4002, label: 'Kensington Market' },
+  { lat: 43.6537, lng: -79.3986, label: 'Chinatown' },
+  { lat: 43.6648, lng: -79.4636, label: 'Junction' },
+  { lat: 43.6680, lng: -79.4100, label: 'Annex' },
+  { lat: 43.6519, lng: -79.4316, label: 'Little Portugal' },
+  // West End
+  { lat: 43.6484, lng: -79.4471, label: 'Roncesvalles' },
+  { lat: 43.6494, lng: -79.4745, label: 'Bloor West Village' },
+  { lat: 43.6387, lng: -79.4204, label: 'Liberty Village' },
+  { lat: 43.6440, lng: -79.4350, label: 'Parkdale' },
+  { lat: 43.6550, lng: -79.4550, label: 'High Park' },
+  // Midtown
+  { lat: 43.6709, lng: -79.3926, label: 'Yorkville' },
+  { lat: 43.6980, lng: -79.3980, label: 'Yonge and Eglinton' },
+  { lat: 43.7050, lng: -79.3990, label: 'Davisville' },
+  { lat: 43.6877, lng: -79.3990, label: 'Summerhill' },
+  // East End
+  { lat: 43.6629, lng: -79.3296, label: 'Leslieville' },
+  { lat: 43.6784, lng: -79.3488, label: 'Greektown Danforth' },
+  { lat: 43.6797, lng: -79.3394, label: 'Danforth East' },
+  { lat: 43.6542, lng: -79.3625, label: 'Chinatown East' },
+  { lat: 43.6659, lng: -79.3150, label: 'Beaches' },
+  { lat: 43.6920, lng: -79.3050, label: 'Upper Beaches' },
+  // North York
+  { lat: 43.7615, lng: -79.4111, label: 'North York Centre' },
+  { lat: 43.7800, lng: -79.4150, label: 'Willowdale' },
+  { lat: 43.7320, lng: -79.4200, label: 'Lawrence Avenue' },
+  { lat: 43.7500, lng: -79.3800, label: 'Don Mills' },
+  // Scarborough
+  { lat: 43.7764, lng: -79.2318, label: 'Scarborough Town Centre' },
+  { lat: 43.7920, lng: -79.2650, label: 'Agincourt' },
+  { lat: 43.7600, lng: -79.2500, label: 'Kennedy Road' },
+  { lat: 43.7085, lng: -79.3392, label: 'Thorncliffe Park' },
+  // Etobicoke
+  { lat: 43.7134, lng: -79.5500, label: 'Rexdale' },
+  { lat: 43.6350, lng: -79.5280, label: 'Mimico / Islington' },
 ] as const
 
 export function getNearestNeighbourhood(lat: number, lng: number): string {
-  let nearest: string = NEIGHBORHOODS[0].name
+  let nearest: string = SEARCH_POINTS[0].label
   let minDist = Infinity
-  for (const n of NEIGHBORHOODS) {
-    const dist = (lat - n.lat) ** 2 + (lng - n.lng) ** 2
+  for (const p of SEARCH_POINTS) {
+    const dist = (lat - p.lat) ** 2 + (lng - p.lng) ** 2
     if (dist < minDist) {
       minDist = dist
-      nearest = n.name
+      nearest = p.label
     }
   }
   return nearest

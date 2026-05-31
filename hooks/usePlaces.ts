@@ -2,11 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import type { GooglePlace } from '@/lib/types'
-import { NEIGHBORHOODS } from '@/lib/types'
+import { SEARCH_POINTS } from '@/lib/types'
 
 async function fetchPage(params: URLSearchParams): Promise<{ results: GooglePlace[]; next_page_token?: string }> {
-  const res = await fetch(`/api/places/nearby?${params}`)
-  if (!res.ok) return { results: [] }
+  const url = `/api/places/nearby?${params}`
+  console.log('[usePlaces] GET', url)
+  const res = await fetch(url)
+  if (!res.ok) {
+    console.error('[usePlaces] fetch failed', res.status, await res.text())
+    return { results: [] }
+  }
   return res.json()
 }
 
@@ -37,6 +42,7 @@ export function usePlaces() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    console.log('[usePlaces] hook fired — fetching', SEARCH_POINTS.length, 'search points')
     const map = new Map<string, GooglePlace>()
 
     const addBatch = (batch: GooglePlace[]) => {
@@ -45,10 +51,10 @@ export function usePlaces() {
     }
 
     Promise.all(
-      NEIGHBORHOODS.map(async ({ lat, lng }) => {
+      SEARCH_POINTS.map(async ({ lat, lng }) => {
         try {
           const results = await fetchAllPagesForNeighbourhood(lat, lng)
-          addBatch(results)
+          addBatch(results.filter(p => p.rating !== undefined && p.rating >= 4.0))
         } catch (err) {
           console.error('Places fetch error', err)
         }

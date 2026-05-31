@@ -20,9 +20,7 @@ export default function ClientApp() {
   const [selectedPlace, setSelectedPlace] = useState<GooglePlace | null>(null)
   const [showModal, setShowModal] = useState(false)
   const [filters, setFilters] = useState<Filters>({
-    halal: false,
-    vegetarian: false,
-    under15: false,
+    under25: false,
     openNow: false,
     visited: false,
     wishlist: false,
@@ -34,9 +32,7 @@ export default function ClientApp() {
 
   const filteredPlaces = useMemo(() => {
     return places.filter(place => {
-      if (filters.halal && !place.types.includes('halal_food')) return false
-      if (filters.vegetarian && !place.types.some(t => ['vegetarian_restaurant', 'vegan_restaurant'].includes(t))) return false
-      if (filters.under15 && (place.price_level === undefined || place.price_level > 2)) return false
+      if (filters.under25 && (place.price_level === undefined || place.price_level > 2)) return false
       if (filters.openNow && !place.opening_hours?.open_now) return false
       if (filters.visited && !visitedIds.has(place.place_id)) return false
       if (filters.wishlist && !wishlist.includes(place.place_id)) return false
@@ -85,7 +81,7 @@ export default function ClientApp() {
           <div className="bg-zinc-900/90 backdrop-blur-sm border border-zinc-700 rounded-2xl px-8 py-6 flex flex-col items-center gap-3">
             <div className="w-8 h-8 rounded-full border-3 border-zinc-600 border-t-white animate-spin" style={{ borderWidth: 3 }} />
             <p className="text-sm font-medium text-zinc-300">Finding Toronto cheap eats…</p>
-            <p className="text-xs text-zinc-500">Searching 6 neighbourhoods</p>
+            <p className="text-xs text-zinc-500">Searching 40 neighbourhoods</p>
           </div>
         </div>
       )}
